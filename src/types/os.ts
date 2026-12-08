@@ -13,7 +13,8 @@ export type AppId =
   | 'tasks'
   | 'minesweeper'
   | 'game-2048'
-  | 'snake';
+  | 'snake'
+  | 'browser';
 
 export type GeminiModel =
   | 'gemini-flash-lite-latest'
@@ -44,6 +45,7 @@ export interface WindowProps {
   filePath?: string;
   miniAppPath?: string;
   initialPath?: string;
+  url?: string;
 }
 
 export interface WindowState {

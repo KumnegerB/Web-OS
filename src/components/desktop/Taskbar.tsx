@@ -72,6 +72,7 @@ export const Taskbar: React.FC = () => {
 
   const pinnedApps: { id: AppId; label: string }[] = [
     { id: 'file-explorer', label: 'File Explorer' },
+    { id: 'browser', label: 'Browser' },
     { id: 'code-studio', label: 'Code Studio' },
     { id: 'markdown-studio', label: 'Markdown Studio' },
     { id: 'terminal', label: 'Terminal' },
@@ -126,6 +127,7 @@ export const Taskbar: React.FC = () => {
         <button
           type="button"
           data-start-button="true"
+          data-os-flyout-trigger="true"
           title="Start"
           onClick={(e) => {
             e.stopPropagation();
@@ -146,6 +148,7 @@ export const Taskbar: React.FC = () => {
         <button
           type="button"
           data-search-trigger="true"
+          data-os-flyout-trigger="true"
           onClick={(e) => {
             e.stopPropagation();
             setStartMenuOpen(false);
@@ -230,6 +233,7 @@ export const Taskbar: React.FC = () => {
       <div className="flex items-center justify-end gap-1">
         <button
           type="button"
+          data-os-flyout-trigger="true"
           title="Quick Settings (Wi-Fi, Volume, Brightness)"
           onClick={(e) => {
             e.stopPropagation();
@@ -286,6 +290,7 @@ export const Taskbar: React.FC = () => {
 
         <button
           type="button"
+          data-os-flyout-trigger="true"
           title="Calendar & Clock"
           onClick={(e) => {
             e.stopPropagation();

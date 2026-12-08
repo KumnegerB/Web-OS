@@ -148,6 +148,7 @@ export const SystemTrayFlyouts: React.FC = () => {
 
     return (
       <div
+        data-os-flyout="true"
         onClick={(e) => e.stopPropagation()}
         className="fixed bottom-[58px] right-3 z-50 w-80 overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-[#f3f3f3]/94 dark:bg-[#242424]/92 backdrop-blur-2xl shadow-2xl text-slate-900 dark:text-slate-100"
       >
@@ -427,6 +428,7 @@ export const SystemTrayFlyouts: React.FC = () => {
 
   return (
     <div
+      data-os-flyout="true"
       onClick={(e) => e.stopPropagation()}
       className="fixed bottom-[58px] right-3 z-50 w-80 overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-[#f3f3f3]/94 dark:bg-[#242424]/92 backdrop-blur-2xl shadow-2xl text-slate-900 dark:text-slate-100"
     >

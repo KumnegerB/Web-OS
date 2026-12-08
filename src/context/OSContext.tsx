@@ -135,6 +135,13 @@ const APP_DEFAULTS: Record<
     minWidth: 360,
     minHeight: 440,
   },
+  browser: {
+    title: 'Browser',
+    width: 960,
+    height: 620,
+    minWidth: 520,
+    minHeight: 380,
+  },
 };
 
 const VALID_MODELS: GeminiModel[] = [
@@ -564,7 +571,35 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    const handleGlobalPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (
+        target.closest('[data-os-flyout="true"]') ||
+        target.closest('[data-os-flyout-trigger="true"]')
+      ) {
+        return;
+      }
+      setStartMenuOpen(false);
+      setSearchOpen(false);
+      setActiveTrayFlyout('none');
+    };
+
+    const handleWindowBlur = () => {
+      setStartMenuOpen(false);
+      setSearchOpen(false);
+      setActiveTrayFlyout('none');
+    };
+
+    document.addEventListener('pointerdown', handleGlobalPointerDown, true);
+    window.addEventListener('blur', handleWindowBlur);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handleGlobalPointerDown, true);
+      window.removeEventListener('blur', handleWindowBlur);
+    };
   }, []);
 
   const value = useMemo<OSContextValue>(

@@ -28,6 +28,7 @@ const VALID_APP_IDS: AppId[] = [
   'minesweeper',
   'game-2048',
   'snake',
+  'browser',
 ];
 
 const functionDeclarations: FunctionDeclaration[] = [
@@ -103,7 +104,7 @@ const functionDeclarations: FunctionDeclaration[] = [
         appId: {
           type: Type.STRING,
           description:
-            'App identifier: "file-explorer", "markdown-studio", "code-studio", "terminal", "settings", "task-manager", "calculator", "paint", "photos", "clock", "tasks", "minesweeper", "game-2048", "snake", or "mini-app".',
+            'App identifier: "file-explorer", "markdown-studio", "code-studio", "terminal", "settings", "task-manager", "calculator", "paint", "photos", "clock", "tasks", "minesweeper", "game-2048", "snake", "browser", or "mini-app".',
         },
         filePath: {
           type: Type.STRING,
@@ -201,6 +202,8 @@ export async function executeToolCall(
           actions.openApp('file-explorer', { initialPath: filePath ?? '/' });
         } else if (rawAppId === 'markdown-studio' || rawAppId === 'code-studio' || rawAppId === 'photos') {
           actions.openApp(rawAppId, { filePath });
+        } else if (rawAppId === 'browser') {
+          actions.openApp('browser', { url: filePath });
         } else if (rawAppId === 'mini-app') {
           actions.openApp('mini-app', { miniAppPath: filePath });
         } else {

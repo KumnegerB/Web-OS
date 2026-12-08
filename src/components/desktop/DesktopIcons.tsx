@@ -27,6 +27,7 @@ export const DesktopIcons: React.FC = () => {
 
   const coreApps = [
     { id: 'file-explorer' as const, label: 'File Explorer' },
+    { id: 'browser' as const, label: 'Browser' },
     { id: 'markdown-studio' as const, label: 'Markdown Studio' },
     { id: 'terminal' as const, label: 'Terminal' },
     { id: 'settings' as const, label: 'Settings' },

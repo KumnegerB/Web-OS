@@ -249,6 +249,28 @@ export const Win11SnakeIcon: React.FC<IconProps> = ({ className = 'h-6 w-6' }) =
   </svg>
 );
 
+export const Win11BrowserIcon: React.FC<IconProps> = ({ className = 'h-6 w-6' }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="edgeSwirl" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#38BDF8" />
+        <stop offset="55%" stopColor="#0078D4" />
+        <stop offset="100%" stopColor="#0F4C81" />
+      </linearGradient>
+      <linearGradient id="edgeWave" x1="4" y1="5" x2="20" y2="15" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#67E8F9" />
+        <stop offset="100%" stopColor="#38BDF8" />
+      </linearGradient>
+    </defs>
+    <circle cx="12" cy="12" r="9.5" fill="url(#edgeSwirl)" />
+    <path
+      d="M5.2 9.5C7 5.8 11.2 4.2 15.2 5.4C18.5 6.4 20.5 9.3 20.4 12.2C18.2 10.6 15.2 10.4 12.6 11.6C10.5 12.6 9.5 14.5 10 16.5C7.1 15.5 4.2 12.8 5.2 9.5Z"
+      fill="url(#edgeWave)"
+    />
+    <circle cx="12.5" cy="13.5" r="3.4" fill="#E0F2FE" />
+  </svg>
+);
+
 export const Win11AppIcon: React.FC<{ appId: AppId; className?: string }> = ({
   appId,
   className = 'h-5 w-5',
@@ -284,5 +306,7 @@ export const Win11AppIcon: React.FC<{ appId: AppId; className?: string }> = ({
       return <Win11Game2048Icon className={className} />;
     case 'snake':
       return <Win11SnakeIcon className={className} />;
+    case 'browser':
+      return <Win11BrowserIcon className={className} />;
   }
 };

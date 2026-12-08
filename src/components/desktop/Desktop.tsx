@@ -3,6 +3,7 @@ import { useOS } from '../../context/OSContext';
 import { Game2048App } from '../apps/games/Game2048App';
 import { MinesweeperApp } from '../apps/games/MinesweeperApp';
 import { SnakeApp } from '../apps/games/SnakeApp';
+import { BrowserApp } from '../apps/BrowserApp';
 import { CalculatorApp } from '../apps/CalculatorApp';
 import { ClockApp } from '../apps/ClockApp';
 import { CodeStudio } from '../apps/CodeStudio';
@@ -93,6 +94,7 @@ export const Desktop: React.FC = () => {
           {win.appId === 'minesweeper' && <MinesweeperApp />}
           {win.appId === 'game-2048' && <Game2048App />}
           {win.appId === 'snake' && <SnakeApp />}
+          {win.appId === 'browser' && <BrowserApp initialUrl={win.props?.url} />}
           {win.appId === 'mini-app' && (
             <MiniAppRunner miniAppPath={win.props?.miniAppPath} />
           )}

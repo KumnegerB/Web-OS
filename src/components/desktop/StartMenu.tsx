@@ -31,6 +31,11 @@ export const StartMenu: React.FC = () => {
         icon: <Win11AppIcon appId="file-explorer" className="h-7 w-7" />,
       },
       {
+        id: 'browser' as const,
+        name: 'Browser',
+        icon: <Win11AppIcon appId="browser" className="h-7 w-7" />,
+      },
+      {
         id: 'code-studio' as const,
         name: 'Code Studio',
         icon: <Win11AppIcon appId="code-studio" className="h-7 w-7" />,
@@ -120,6 +125,7 @@ export const StartMenu: React.FC = () => {
   return (
     <div
       data-start-menu="true"
+      data-os-flyout="true"
       onClick={(e) => e.stopPropagation()}
       className="fixed bottom-[58px] left-1/2 -translate-x-1/2 z-50 w-[560px] max-w-[calc(100vw-24px)] overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-[#f3f3f3]/92 dark:bg-[#242424]/90 backdrop-blur-2xl shadow-2xl text-slate-900 dark:text-slate-100"
     >

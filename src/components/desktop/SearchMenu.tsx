@@ -90,7 +90,8 @@ export const SearchMenu: React.FC = () => {
         | 'tasks'
         | 'minesweeper'
         | 'game-2048'
-        | 'snake';
+        | 'snake'
+        | 'browser';
       title: string;
       subtitle: string;
       keywords: string;
@@ -100,6 +101,12 @@ export const SearchMenu: React.FC = () => {
         title: 'File Explorer',
         subtitle: 'Browse folders, files, and apps',
         keywords: 'files folders directory explorer documents desktop notes pictures',
+      },
+      {
+        id: 'browser',
+        title: 'Browser',
+        subtitle: 'Edge-style web browser with tabs, bookmarks & vfs://',
+        keywords: 'browser edge web internet chrome url surf wikipedia bing youtube',
       },
       {
         id: 'code-studio',
@@ -437,6 +444,7 @@ export const SearchMenu: React.FC = () => {
   return (
     <div
       data-search-menu="true"
+      data-os-flyout="true"
       onClick={(e) => e.stopPropagation()}
       className="fixed bottom-[58px] left-1/2 -translate-x-1/2 z-50 flex h-[500px] max-h-[calc(100vh-84px)] w-[680px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-[#f3f3f3]/94 dark:bg-[#242424]/92 backdrop-blur-2xl shadow-2xl text-slate-900 dark:text-slate-100"
     >
