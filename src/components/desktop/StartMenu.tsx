@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Moon, Search, Settings, Sun, User } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Lock, Moon, Power, RotateCcw, Search, Settings, Sun, User } from 'lucide-react';
 import { useOS } from '../../context/OSContext';
 import {
   Win11AIIcon,
@@ -20,8 +20,16 @@ export const StartMenu: React.FC = () => {
     settings,
     updateSettings,
     setCommandBarOpen,
+    lockOS,
+    restartOS,
+    shutdownOS,
   } = useOS();
   const [query, setQuery] = useState('');
+  const [showPowerMenu, setShowPowerMenu] = useState(false);
+
+  useEffect(() => {
+    if (!isStartMenuOpen) setShowPowerMenu(false);
+  }, [isStartMenuOpen]);
 
   const builtInApps = useMemo(
     () => [
@@ -275,6 +283,58 @@ export const StartMenu: React.FC = () => {
           >
             <Settings className="h-4 w-4" />
           </button>
+
+          <div className="relative">
+            {showPowerMenu && (
+              <div className="absolute bottom-10 right-0 w-40 overflow-hidden rounded-lg border border-black/12 dark:border-white/12 bg-white/95 dark:bg-[#2c2c2c]/95 backdrop-blur-xl shadow-xl py-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPowerMenu(false);
+                    lockOS();
+                  }}
+                  className="flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-black/6 dark:hover:bg-white/10"
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>Lock</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPowerMenu(false);
+                    restartOS();
+                  }}
+                  className="flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-black/6 dark:hover:bg-white/10"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Restart</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowPowerMenu(false);
+                    shutdownOS();
+                  }}
+                  className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-rose-600 dark:text-rose-400 hover:bg-rose-500/10"
+                >
+                  <Power className="h-3.5 w-3.5" />
+                  <span>Shut down</span>
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              title="Power"
+              onClick={() => setShowPowerMenu((p) => !p)}
+              className={`rounded-md p-2 transition-colors ${
+                showPowerMenu
+                  ? 'bg-black/10 dark:bg-white/15'
+                  : 'hover:bg-black/10 dark:hover:bg-white/10'
+              }`}
+            >
+              <Power className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
     </div>

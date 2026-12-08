@@ -18,6 +18,7 @@ import { TasksApp } from '../apps/TasksApp';
 import { TerminalApp } from '../apps/TerminalApp';
 import { AICommandBar } from './AICommandBar';
 import { DesktopIcons } from './DesktopIcons';
+import { PowerScreens } from './PowerScreens';
 import { SearchMenu } from './SearchMenu';
 import { StartMenu } from './StartMenu';
 import { SystemTrayFlyouts } from './SystemTrayFlyouts';
@@ -118,6 +119,9 @@ export const Desktop: React.FC = () => {
       {nightLight && (
         <div className="pointer-events-none fixed inset-0 z-[201] bg-amber-500/15 mix-blend-multiply transition-opacity duration-300" />
       )}
+
+      {/* Boot, Lock, Restart & Shutdown Screens */}
+      <PowerScreens />
     </div>
   );
 };

@@ -185,3 +185,27 @@
   color: transparent;
   animation: claude-shimmer 2.1s linear infinite;
 }
+
+/* Windows 11 Boot / Shutdown Spinner */
+@keyframes win11-spin {
+  0% {
+    transform: rotate(0deg);
+    stroke-dasharray: 18, 120;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    transform: rotate(450deg);
+    stroke-dasharray: 80, 120;
+    stroke-dashoffset: -25;
+  }
+  100% {
+    transform: rotate(1080deg);
+    stroke-dasharray: 18, 120;
+    stroke-dashoffset: -115;
+  }
+}
+
+.win11-spinner-circle {
+  transform-origin: center;
+  animation: win11-spin 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

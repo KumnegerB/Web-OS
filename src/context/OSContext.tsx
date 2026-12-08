@@ -182,6 +182,14 @@ function loadInitialSettings(): OSSettings {
   }
 }
 
+export type PowerState =
+  | 'booting'
+  | 'locked'
+  | 'running'
+  | 'restarting'
+  | 'shutting-down'
+  | 'off';
+
 interface OSContextValue {
   vfsReady: boolean;
   nodes: VFSNode[];
@@ -230,6 +238,12 @@ interface OSContextValue {
     rtt?: number;
   };
   isNetworkAvailable: boolean;
+  powerState: PowerState;
+  signInOS: () => void;
+  lockOS: () => void;
+  restartOS: () => void;
+  shutdownOS: () => void;
+  bootOS: () => void;
 }
 
 interface BatteryManagerLike extends EventTarget {
@@ -263,6 +277,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [volume, setVolume] = useState(75);
   const [isMuted, setIsMuted] = useState(false);
   const [wifiEnabled, setWifiEnabled] = useState(true);
+  const [powerState, setPowerState] = useState<PowerState>('booting');
   const [battery, setBattery] = useState<{ level: number; charging: boolean } | null>(
     null,
   );
@@ -297,6 +312,68 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       window.removeEventListener('offline', syncNetwork);
       nav.connection?.removeEventListener('change', syncNetwork);
     };
+  }, []);
+
+  // Windows 11 Boot -> Lock -> Sign In / Restart / Shutdown lifecycle
+  useEffect(() => {
+    if (powerState === 'booting' && vfsReady) {
+      const id = window.setTimeout(() => setPowerState('locked'), 1600);
+      return () => window.clearTimeout(id);
+    }
+    if (powerState === 'restarting') {
+      const id = window.setTimeout(() => {
+        setWindows([]);
+        setActiveWindowId(null);
+        setPowerState('booting');
+      }, 1500);
+      return () => window.clearTimeout(id);
+    }
+    if (powerState === 'shutting-down') {
+      const id = window.setTimeout(() => {
+        try {
+          window.open('', '_self');
+          window.close();
+        } catch {
+          // Ignore if browser blocks script-closing user-opened tabs
+        }
+        setPowerState('off');
+      }, 1900);
+      return () => window.clearTimeout(id);
+    }
+  }, [powerState, vfsReady]);
+
+  const signInOS = useCallback(() => {
+    setPowerState('running');
+  }, []);
+
+  const lockOS = useCallback(() => {
+    setStartMenuOpen(false);
+    setSearchOpen(false);
+    setActiveTrayFlyout('none');
+    setCommandBarOpen(false);
+    setPowerState('locked');
+  }, []);
+
+  const restartOS = useCallback(() => {
+    setStartMenuOpen(false);
+    setSearchOpen(false);
+    setActiveTrayFlyout('none');
+    setCommandBarOpen(false);
+    setPowerState('restarting');
+  }, []);
+
+  const shutdownOS = useCallback(() => {
+    setStartMenuOpen(false);
+    setSearchOpen(false);
+    setActiveTrayFlyout('none');
+    setCommandBarOpen(false);
+    setPowerState('shutting-down');
+  }, []);
+
+  const bootOS = useCallback(() => {
+    setWindows([]);
+    setActiveWindowId(null);
+    setPowerState('booting');
   }, []);
 
   const isNetworkAvailable = wifiEnabled && networkInfo.online;
@@ -641,6 +718,12 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       battery,
       networkInfo,
       isNetworkAvailable,
+      powerState,
+      signInOS,
+      lockOS,
+      restartOS,
+      shutdownOS,
+      bootOS,
     }),
     [
       vfsReady,
@@ -671,6 +754,12 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       battery,
       networkInfo,
       isNetworkAvailable,
+      powerState,
+      signInOS,
+      lockOS,
+      restartOS,
+      shutdownOS,
+      bootOS,
     ],
   );
 
