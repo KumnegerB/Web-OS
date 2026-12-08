@@ -125,8 +125,8 @@ export const CodeStudio: React.FC<CodeStudioProps> = ({ initialFilePath }) => {
 
   return (
     <div className="flex h-full w-full text-xs">
-      {/* Left Explorer */}
-      <aside className="w-48 shrink-0 border-r border-black/8 dark:border-white/10 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/80 flex flex-col">
+      {/* Left Explorer (desktop) */}
+      <aside className="hidden sm:flex w-48 shrink-0 border-r border-black/8 dark:border-white/10 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/80 flex-col">
         <div className="flex items-center justify-between px-3 py-2 border-b border-black/8 dark:border-white/10">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Explorer

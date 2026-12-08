@@ -28,20 +28,20 @@ export const TaskManagerApp: React.FC = () => {
   }, [nodes]);
 
   return (
-    <div className="flex h-full w-full text-xs">
+    <div className="flex h-full w-full flex-col sm:flex-row text-xs">
       {/* Left Navigation */}
-      <aside className="w-40 shrink-0 border-r border-black/8 dark:border-white/10 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/75 p-2 space-y-1">
+      <aside className="w-full sm:w-40 shrink-0 border-b sm:border-b-0 sm:border-r border-black/8 dark:border-white/10 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/75 p-2 flex flex-row sm:flex-col gap-1 sm:space-y-1">
         <button
           type="button"
           onClick={() => setTab('processes')}
-          className={`relative flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left font-medium transition-colors ${
+          className={`relative flex shrink-0 sm:w-full items-center gap-2 rounded-md px-2.5 py-2 text-left font-medium transition-colors ${
             tab === 'processes'
               ? 'bg-black/6 dark:bg-white/10 text-slate-900 dark:text-white'
               : 'hover:bg-black/4 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300'
           }`}
         >
           {tab === 'processes' && (
-            <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
+            <span className="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
           )}
           <Layers className="h-4 w-4 text-[#0067c0] dark:text-[#60cdff]" />
           <span>Processes</span>
@@ -50,14 +50,14 @@ export const TaskManagerApp: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('performance')}
-          className={`relative flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left font-medium transition-colors ${
+          className={`relative flex shrink-0 sm:w-full items-center gap-2 rounded-md px-2.5 py-2 text-left font-medium transition-colors ${
             tab === 'performance'
               ? 'bg-black/6 dark:bg-white/10 text-slate-900 dark:text-white'
               : 'hover:bg-black/4 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300'
           }`}
         >
           {tab === 'performance' && (
-            <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
+            <span className="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
           )}
           <Activity className="h-4 w-4 text-emerald-500" />
           <span>Performance</span>

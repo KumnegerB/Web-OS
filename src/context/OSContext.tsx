@@ -516,15 +516,22 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       }
 
       const defaults = APP_DEFAULTS[appId];
+      const isMobile = window.innerWidth < 640;
       const step = (cascadeRef.current % 7) * 28;
       cascadeRef.current += 1;
 
-      const maxW = Math.max(360, window.innerWidth - 40);
-      const maxH = Math.max(300, window.innerHeight - 90);
-      const width = Math.min(defaults.width, maxW);
-      const height = Math.min(defaults.height, maxH);
-      const x = Math.max(24, Math.min(96 + step, window.innerWidth - width - 24));
-      const y = Math.max(20, Math.min(48 + step, window.innerHeight - height - 72));
+      const maxW = Math.max(280, window.innerWidth - (isMobile ? 0 : 40));
+      const maxH = Math.max(260, window.innerHeight - (isMobile ? 48 : 90));
+      const width = isMobile ? window.innerWidth : Math.min(defaults.width, maxW);
+      const height = isMobile
+        ? window.innerHeight - 48
+        : Math.min(defaults.height, maxH);
+      const x = isMobile
+        ? 0
+        : Math.max(16, Math.min(96 + step, window.innerWidth - width - 16));
+      const y = isMobile
+        ? 0
+        : Math.max(16, Math.min(48 + step, window.innerHeight - height - 64));
 
       let title = defaults.title;
       if (appId === 'markdown-studio' && props?.filePath) {

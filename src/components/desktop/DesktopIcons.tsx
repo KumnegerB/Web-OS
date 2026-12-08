@@ -35,7 +35,7 @@ export const DesktopIcons: React.FC = () => {
 
   return (
     <div
-      className="relative z-0 grid grid-flow-col grid-rows-[repeat(auto-fill,90px)] gap-1.5 p-3 h-[calc(100vh-48px)] w-fit content-start items-start"
+      className="relative z-0 grid grid-cols-3 sm:grid-flow-col sm:grid-cols-none sm:grid-rows-[repeat(auto-fill,90px)] gap-1.5 p-3 max-h-[calc(100vh-48px)] sm:h-[calc(100vh-48px)] w-full sm:w-fit overflow-y-auto sm:overflow-visible content-start items-start justify-items-center sm:justify-items-start"
       onClick={() => {
         setStartMenuOpen(false);
         setSearchOpen(false);
@@ -46,8 +46,11 @@ export const DesktopIcons: React.FC = () => {
         <button
           key={app.id}
           type="button"
+          onClick={() => {
+            if (window.innerWidth < 640) openApp(app.id);
+          }}
           onDoubleClick={() => openApp(app.id)}
-          className="group flex w-22 flex-col items-center gap-1 rounded-md p-2 text-center border border-transparent hover:bg-white/15 hover:border-white/15 focus:bg-white/20 focus:border-white/25 focus:outline-none transition-colors"
+          className="group flex w-full sm:w-22 flex-col items-center gap-1 rounded-md p-2 text-center border border-transparent hover:bg-white/15 hover:border-white/15 focus:bg-white/20 focus:border-white/25 focus:outline-none transition-colors"
         >
           <div className="flex h-10 w-10 items-center justify-center group-hover:scale-105 transition-transform drop-shadow-md">
             <Win11AppIcon appId={app.id} className="h-9 w-9" />
@@ -62,8 +65,11 @@ export const DesktopIcons: React.FC = () => {
         <button
           key={node.path}
           type="button"
+          onClick={() => {
+            if (window.innerWidth < 640) openFile(node.path);
+          }}
           onDoubleClick={() => openFile(node.path)}
-          className="group flex w-22 flex-col items-center gap-1 rounded-md p-2 text-center border border-transparent hover:bg-white/15 hover:border-white/15 focus:bg-white/20 focus:border-white/25 focus:outline-none transition-colors"
+          className="group flex w-full sm:w-22 flex-col items-center gap-1 rounded-md p-2 text-center border border-transparent hover:bg-white/15 hover:border-white/15 focus:bg-white/20 focus:border-white/25 focus:outline-none transition-colors"
         >
           <div className="flex h-10 w-10 items-center justify-center group-hover:scale-105 transition-transform drop-shadow-md">
             {node.type === 'folder' ? (
@@ -82,8 +88,13 @@ export const DesktopIcons: React.FC = () => {
         <button
           key={app.filePath}
           type="button"
+          onClick={() => {
+            if (window.innerWidth < 640) {
+              openApp('mini-app', { miniAppPath: app.filePath });
+            }
+          }}
           onDoubleClick={() => openApp('mini-app', { miniAppPath: app.filePath })}
-          className="group flex w-22 flex-col items-center gap-1 rounded-md p-2 text-center border border-transparent hover:bg-white/15 hover:border-white/15 focus:bg-white/20 focus:border-white/25 focus:outline-none transition-colors"
+          className="group flex w-full sm:w-22 flex-col items-center gap-1 rounded-md p-2 text-center border border-transparent hover:bg-white/15 hover:border-white/15 focus:bg-white/20 focus:border-white/25 focus:outline-none transition-colors"
         >
           <div className="flex h-10 w-10 items-center justify-center group-hover:scale-105 transition-transform drop-shadow-md">
             <Win11MiniAppIcon className="h-9 w-9" />

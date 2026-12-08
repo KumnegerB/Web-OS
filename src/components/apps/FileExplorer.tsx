@@ -120,10 +120,10 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({ initialPath = '/Desk
   };
 
   return (
-    <div className="flex h-full w-full text-xs">
-      {/* Sidebar */}
-      <aside className="w-44 shrink-0 border-r border-black/8 dark:border-white/8 bg-[#f3f3f3]/70 dark:bg-[#1b1b1b]/60 p-2 flex flex-col gap-0.5">
-        <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+    <div className="flex h-full w-full flex-col sm:flex-row text-xs">
+      {/* Sidebar (Horizontal pills on mobile, left sidebar on sm+) */}
+      <aside className="w-full sm:w-44 shrink-0 border-b sm:border-b-0 sm:border-r border-black/8 dark:border-white/8 bg-[#f3f3f3]/70 dark:bg-[#1b1b1b]/60 p-2 flex flex-row sm:flex-col gap-1 sm:gap-0.5 overflow-x-auto">
+        <div className="hidden sm:block px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Quick access
         </div>
         {bookmarks.map((bm) => {
@@ -136,14 +136,14 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({ initialPath = '/Desk
                 setCurrentPath(bm.path);
                 setSelectedPath(null);
               }}
-              className={`relative flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left font-medium transition-colors ${
+              className={`relative flex shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-left font-medium transition-colors ${
                 active
                   ? 'bg-black/6 dark:bg-white/8 text-slate-900 dark:text-white'
                   : 'hover:bg-black/4 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300'
               }`}
             >
               {active && (
-                <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
+                <span className="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
               )}
               <Win11FolderIcon className="h-4 w-4 shrink-0" />
               <span className="truncate">{bm.label}</span>

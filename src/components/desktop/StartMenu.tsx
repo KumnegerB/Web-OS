@@ -135,9 +135,9 @@ export const StartMenu: React.FC = () => {
       data-start-menu="true"
       data-os-flyout="true"
       onClick={(e) => e.stopPropagation()}
-      className="fixed bottom-[58px] left-1/2 -translate-x-1/2 z-50 w-[560px] max-w-[calc(100vw-24px)] overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-[#f3f3f3]/92 dark:bg-[#242424]/90 backdrop-blur-2xl shadow-2xl text-slate-900 dark:text-slate-100"
+      className="fixed bottom-[56px] left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-16px)] sm:w-[560px] max-h-[calc(100vh-72px)] flex flex-col overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-[#f3f3f3]/92 dark:bg-[#242424]/90 backdrop-blur-2xl shadow-2xl text-slate-900 dark:text-slate-100"
     >
-      <div className="p-6 space-y-5">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
         {/* Windows 11 Search Input */}
         <div className="relative">
           <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#0067c0] dark:text-[#60cdff]" />
@@ -167,7 +167,7 @@ export const StartMenu: React.FC = () => {
             </button>
           </div>
 
-          <div className="max-h-48 overflow-y-auto pr-1 grid grid-cols-4 sm:grid-cols-5 gap-1.5">
+          <div className="max-h-48 overflow-y-auto pr-1 grid grid-cols-3 sm:grid-cols-5 gap-1.5">
             {filteredBuiltIn.map((app) => (
               <button
                 key={app.id}
@@ -216,7 +216,7 @@ export const StartMenu: React.FC = () => {
         {/* Recommended Files & Quick Folders */}
         <div>
           <div className="mb-2 px-1 text-xs font-semibold">Recommended</div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {recentFiles.map((file) => (
               <button
                 key={file.path}

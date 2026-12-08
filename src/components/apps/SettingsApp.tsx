@@ -197,11 +197,11 @@ export const SettingsApp: React.FC = () => {
   ];
 
   return (
-    <div className="flex h-full w-full text-xs">
-      {/* Windows 11 Left Navigation Sidebar */}
-      <aside className="w-52 shrink-0 border-r border-black/8 dark:border-white/8 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/75 p-3 flex flex-col gap-4">
+    <div className="flex h-full w-full flex-col sm:flex-row text-xs">
+      {/* Windows 11 Left Navigation Sidebar (horizontal strip on mobile) */}
+      <aside className="w-full sm:w-52 shrink-0 border-b sm:border-b-0 sm:border-r border-black/8 dark:border-white/8 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/75 p-2 sm:p-3 flex flex-row sm:flex-col gap-2 sm:gap-4 overflow-x-auto">
         {/* User Account Header */}
-        <div className="flex items-center gap-3 px-2 py-1.5">
+        <div className="hidden sm:flex items-center gap-3 px-2 py-1.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0067c0] text-white shadow-sm">
             <User className="h-5 w-5" />
           </div>
@@ -214,7 +214,7 @@ export const SettingsApp: React.FC = () => {
         </div>
 
         {/* Category Links */}
-        <nav className="space-y-1">
+        <nav className="flex flex-row sm:flex-col gap-1 sm:space-y-1">
           {navItems.map((item) => {
             const active = tab === item.id;
             return (
@@ -222,14 +222,14 @@ export const SettingsApp: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`relative flex w-full items-center gap-3 rounded-md px-3 py-2 text-left font-medium transition-colors ${
+                className={`relative flex shrink-0 sm:w-full items-center gap-2 sm:gap-3 rounded-md px-3 py-2 text-left font-medium transition-colors ${
                   active
                     ? 'bg-black/6 dark:bg-white/10 text-slate-900 dark:text-white'
                     : 'hover:bg-black/4 dark:hover:bg-white/6 text-slate-600 dark:text-slate-300'
                 }`}
               >
                 {active && (
-                  <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
+                  <span className="hidden sm:block absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
                 )}
                 <span className={active ? 'text-[#0067c0] dark:text-[#60cdff]' : ''}>
                   {item.icon}
@@ -242,7 +242,7 @@ export const SettingsApp: React.FC = () => {
       </aside>
 
       {/* Right Content Area */}
-      <main className="flex-1 overflow-y-auto p-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         <div className="mx-auto max-w-2xl space-y-5">
           {tab === 'personalization' && (
             <>
@@ -256,7 +256,7 @@ export const SettingsApp: React.FC = () => {
               {/* Theme & Wallpaper Cards */}
               <div className="rounded-lg border border-black/8 dark:border-white/8 bg-white/85 dark:bg-[#2b2b2b]/85 p-4 space-y-3">
                 <div className="text-xs font-semibold">Select a theme to apply</div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => updateSettings({ theme: 'light' })}
@@ -341,7 +341,7 @@ export const SettingsApp: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {/* Auto (Day / Night) */}
                   <button
                     type="button"
@@ -595,7 +595,7 @@ export const SettingsApp: React.FC = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="rounded-lg border border-black/8 dark:border-white/8 bg-white/85 dark:bg-[#2b2b2b]/85 p-3.5">
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">Files</div>
                   <div className="mt-1 text-xl font-semibold tabular-nums">

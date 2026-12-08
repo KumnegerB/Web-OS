@@ -98,7 +98,7 @@ export const Taskbar: React.FC = () => {
   const extraWindows = windows.filter((w) => !pinnedIds.has(w.appId));
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 grid h-12 grid-cols-[1fr_auto_1fr] items-center px-3 border-t border-black/10 dark:border-white/10 bg-[#f3f3f3]/80 dark:bg-[#202020]/75 backdrop-blur-2xl text-slate-900 dark:text-slate-100">
+    <div className="fixed bottom-0 left-0 right-0 z-50 grid h-12 grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-3 border-t border-black/10 dark:border-white/10 bg-[#f3f3f3]/80 dark:bg-[#202020]/75 backdrop-blur-2xl text-slate-900 dark:text-slate-100">
       {/* Left: AI Assistant Trigger */}
       <div className="flex items-center">
         <button
@@ -110,11 +110,13 @@ export const Taskbar: React.FC = () => {
             setActiveTrayFlyout('none');
             setCommandBarOpen(true);
           }}
-          className="hidden sm:flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="flex items-center gap-2 rounded-md px-2 sm:px-2.5 py-1.5 text-[11px] font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
           title="Open AI Assistant (Ctrl+K)"
         >
-          <Win11AIIcon className="h-4 w-4" />
-          <span className="text-slate-700 dark:text-slate-200">AI Assistant</span>
+          <Win11AIIcon className="h-5 w-5 sm:h-4 sm:w-4" />
+          <span className="hidden sm:inline text-slate-700 dark:text-slate-200">
+            AI Assistant
+          </span>
           <kbd className="hidden lg:inline-block rounded px-1.5 py-0.5 text-[10px] font-mono bg-black/5 dark:bg-white/10 text-slate-500 dark:text-slate-300">
             Ctrl+K
           </kbd>
@@ -155,7 +157,7 @@ export const Taskbar: React.FC = () => {
             setActiveTrayFlyout('none');
             setSearchOpen((prev) => !prev);
           }}
-          className={`flex h-8 w-40 sm:w-48 items-center gap-2 rounded-full border border-black/10 dark:border-white/12 px-3 text-xs transition-colors shadow-2xs mx-0.5 ${
+          className={`flex h-8 w-28 sm:w-48 items-center gap-2 rounded-full border border-black/10 dark:border-white/12 px-2.5 sm:px-3 text-xs transition-colors shadow-2xs mx-0.5 ${
             isSearchOpen
               ? 'bg-white dark:bg-white/20 text-slate-900 dark:text-white'
               : 'bg-white/80 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-white/15'
@@ -165,7 +167,7 @@ export const Taskbar: React.FC = () => {
           <span className="truncate">Search</span>
         </button>
 
-        {/* Pinned Core Apps */}
+        {/* Pinned Core Apps (hidden on narrow phones; open via Start/Search) */}
         {pinnedApps.map((app) => {
           const matching = windows.filter((w) => w.appId === app.id);
           const isOpen = matching.length > 0;
@@ -177,7 +179,9 @@ export const Taskbar: React.FC = () => {
               type="button"
               title={app.label}
               onClick={() => handlePinnedClick(app.id)}
-              className={`relative flex h-10 w-10 items-center justify-center rounded-md transition-all ${
+              className={`relative ${
+                isOpen ? 'flex' : 'hidden sm:flex'
+              } h-10 w-9 sm:w-10 items-center justify-center rounded-md transition-all ${
                 isActive
                   ? 'bg-white/75 dark:bg-white/12 shadow-2xs'
                   : 'hover:bg-white/60 dark:hover:bg-white/10 active:scale-95'

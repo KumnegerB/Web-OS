@@ -85,9 +85,9 @@ export const ClockApp: React.FC = () => {
   };
 
   return (
-    <div className="flex h-full w-full text-xs">
+    <div className="flex h-full w-full flex-col sm:flex-row text-xs">
       {/* Sidebar */}
-      <aside className="w-36 shrink-0 border-r border-black/8 dark:border-white/10 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/75 p-2 space-y-1">
+      <aside className="w-full sm:w-36 shrink-0 border-b sm:border-b-0 sm:border-r border-black/8 dark:border-white/10 bg-[#f3f3f3]/75 dark:bg-[#1b1b1b]/75 p-2 flex flex-row sm:flex-col gap-1 sm:space-y-1 overflow-x-auto">
         {[
           { id: 'focus' as const, label: 'Focus', icon: <Timer className="h-4 w-4" /> },
           { id: 'stopwatch' as const, label: 'Stopwatch', icon: <Flag className="h-4 w-4" /> },
@@ -99,14 +99,14 @@ export const ClockApp: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`relative flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left font-medium transition-colors ${
+              className={`relative flex shrink-0 sm:w-full items-center gap-2 rounded-md px-2.5 py-2 text-left font-medium transition-colors ${
                 active
                   ? 'bg-black/6 dark:bg-white/10 text-slate-900 dark:text-white'
                   : 'hover:bg-black/4 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300'
               }`}
             >
               {active && (
-                <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
+                <span className="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#0067c0] dark:bg-[#60cdff]" />
               )}
               <span className={active ? 'text-[#0067c0] dark:text-[#60cdff]' : ''}>
                 {item.icon}
