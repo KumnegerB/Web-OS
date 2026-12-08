@@ -190,22 +190,35 @@
 @keyframes win11-spin {
   0% {
     transform: rotate(0deg);
-    stroke-dasharray: 18, 120;
+    stroke-dasharray: 16, 120;
     stroke-dashoffset: 0;
   }
   50% {
-    transform: rotate(450deg);
-    stroke-dasharray: 80, 120;
-    stroke-dashoffset: -25;
+    transform: rotate(220deg);
+    stroke-dasharray: 64, 120;
+    stroke-dashoffset: -30;
   }
   100% {
-    transform: rotate(1080deg);
-    stroke-dasharray: 18, 120;
+    transform: rotate(720deg);
+    stroke-dasharray: 16, 120;
     stroke-dashoffset: -115;
+  }
+}
+
+@keyframes win11-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
 .win11-spinner-circle {
   transform-origin: center;
-  animation: win11-spin 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: win11-spin 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.win11-fade-in {
+  animation: win11-fade-in 0.6s ease-out forwards;
 }
